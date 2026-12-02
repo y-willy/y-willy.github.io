@@ -2,12 +2,19 @@
   #sidebar-trigger {
     min-width: 44px;
     min-height: 44px;
-    white-space: nowrap;
   }
 
-  #sidebar-trigger::after {
-    content: "메뉴";
-    margin-inline-start: 0.25rem;
+  #sidebar-trigger .fa-bars {
+    display: none;
+  }
+
+  #sidebar-trigger::before {
+    content: "";
+    display: block;
+    width: 1.125rem;
+    height: 0.75rem;
+    margin-inline: auto;
+    background: repeating-linear-gradient(to bottom, currentColor 0 2px, transparent 2px 5px);
   }
 
   #sidebar {
