@@ -1,20 +1,14 @@
 :root {
   --portfolio-link: #285b47;
-  --portfolio-link-bg: #eaf3ee;
-  --portfolio-link-hover-bg: #dbece2;
 }
 
 :root[data-bs-theme="dark"] {
   --portfolio-link: #b4dfc6;
-  --portfolio-link-bg: #283a31;
-  --portfolio-link-hover-bg: #34483d;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-bs-theme]) {
     --portfolio-link: #b4dfc6;
-    --portfolio-link-bg: #283a31;
-    --portfolio-link-hover-bg: #34483d;
   }
 }
 
@@ -75,10 +69,13 @@
 
 .content .portfolio-section a,
 .content .portfolio-entries a.portfolio-entry-link {
-  color: var(--portfolio-link);
   text-decoration: underline;
   text-underline-offset: 0.2em;
   border-bottom: 0;
+}
+
+.content .portfolio-section a {
+  color: var(--portfolio-link);
 }
 
 .content .portfolio-entries a.portfolio-entry-link {
@@ -86,15 +83,15 @@
   align-items: center;
   min-height: 44px;
   white-space: nowrap;
-  padding-inline: 0.8rem;
-  border-radius: 0.6rem;
-  background: var(--portfolio-link-bg);
-  font-weight: 650;
+  color: var(--text-color);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration-thickness: 1px;
 }
 
 .content .portfolio-entries a.portfolio-entry-link:hover {
-  color: var(--portfolio-link);
-  background: var(--portfolio-link-hover-bg);
+  color: var(--sidebar-active-color);
+  text-decoration-thickness: 2px;
 }
 
 .content .portfolio-section a:focus-visible,
