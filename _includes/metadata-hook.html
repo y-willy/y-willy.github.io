@@ -1,2 +1,5 @@
 <link rel="stylesheet" href="{{ '/assets/css/mobile-menu.css' | relative_url }}">
 <script defer src="{{ '/assets/js/mobile-menu.js' | relative_url }}"></script>
+{% if page.url == '/' %}
+  <link rel="stylesheet" href="{{ '/assets/css/mobile-home.css' | relative_url }}">
+{% endif %}
