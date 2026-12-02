@@ -24,7 +24,7 @@
   }
 
   .portfolio-home .portfolio-profile {
-    padding: 1.5rem 1.25rem;
+    padding-inline: 1.25rem;
     border-radius: 1rem;
     background: var(--sidebar-hover-bg);
   }
