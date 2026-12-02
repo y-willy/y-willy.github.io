@@ -1,0 +1,16 @@
+@media (max-width: 849px) {
+  #sidebar-trigger {
+    min-width: 44px;
+    min-height: 44px;
+    white-space: nowrap;
+  }
+
+  #sidebar-trigger::after {
+    content: "메뉴";
+    margin-inline-start: 0.25rem;
+  }
+
+  #sidebar {
+    overflow-y: auto;
+  }
+}
