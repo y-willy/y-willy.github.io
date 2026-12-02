@@ -41,6 +41,14 @@
   overflow-wrap: anywhere;
 }
 
+.portfolio-entry-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+}
+
 .content .portfolio-entry .portfolio-entry-title {
   margin: 0;
   color: var(--sidebar-active-color);
@@ -77,7 +85,7 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  margin-top: 0.25rem;
+  white-space: nowrap;
   padding-inline: 0.8rem;
   border-radius: 0.6rem;
   background: var(--portfolio-link-bg);
