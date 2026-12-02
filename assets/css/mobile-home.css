@@ -47,56 +47,24 @@
     font-weight: 700;
   }
 
-  .portfolio-home section h3 {
-    margin: 0 0 0.5rem;
-    font-size: 1.1rem;
-    font-weight: 700;
-  }
-
   .portfolio-home .portfolio-profile p,
-  .portfolio-home section ul {
+  .portfolio-home section > ul:not(.portfolio-entries) {
     margin: 0;
   }
 
-  .portfolio-home section ul {
+  .portfolio-home section > ul:not(.portfolio-entries) {
     list-style: none;
     padding-left: 0;
   }
 
-  .portfolio-home section li + li {
+  .portfolio-home section > ul:not(.portfolio-entries) > li + li {
     margin-top: 0.5rem;
   }
 
-  .portfolio-home .portfolio-section > ul,
-  .portfolio-home .portfolio-project {
+  .portfolio-home .portfolio-section > ul:not(.portfolio-entries) {
     padding: 1rem;
     border: 1px solid var(--sidebar-border-color);
     border-radius: 0.75rem;
     background: var(--sidebar-btn-bg);
-  }
-
-  .portfolio-home .portfolio-project + .portfolio-project {
-    margin-top: 0.65rem;
-  }
-
-  .portfolio-home .portfolio-project ul {
-    font-size: 0.95rem;
-  }
-
-  .portfolio-home .portfolio-project li:last-child a {
-    display: inline-flex;
-    min-height: 44px;
-    align-items: center;
-    border: 0;
-    border-radius: 0.75rem;
-    padding-inline: 0.75rem;
-    background: var(--sidebar-hover-bg);
-    color: var(--sidebar-active-color);
-    font-weight: 600;
-  }
-
-  .portfolio-home .portfolio-project li:last-child a:focus-visible {
-    outline: 2px solid var(--link-color);
-    outline-offset: 2px;
   }
 }
