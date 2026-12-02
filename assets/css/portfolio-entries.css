@@ -156,3 +156,18 @@
   color: var(--sidebar-active-color);
   font-weight: 750;
 }
+
+@media (max-width: 849px) {
+  .content .portfolio-projects {
+    margin-inline: -0.25rem;
+  }
+
+  .content .portfolio-projects > .portfolio-entry {
+    padding-inline: 0.75rem;
+  }
+
+  .content .portfolio-projects > .portfolio-entry > p {
+    justify-self: stretch;
+    word-break: normal;
+  }
+}
