@@ -26,13 +26,24 @@
   gap: 0.5rem;
   min-width: 0;
   margin: 0;
+  line-height: 1.6;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.content .portfolio-projects > .portfolio-entry {
   padding: clamp(1rem, 3vw, 1.5rem);
   border: 1px solid var(--sidebar-border-color);
   border-radius: 0.875rem;
   background: var(--sidebar-btn-bg);
-  line-height: 1.6;
-  word-break: keep-all;
-  overflow-wrap: anywhere;
+}
+
+.content .portfolio-records {
+  gap: 1.25rem;
+}
+
+.content .portfolio-records > .portfolio-entry {
+  gap: 0.2rem;
 }
 
 .portfolio-entry-header {
@@ -50,6 +61,11 @@
   font-size: 1.2rem;
   font-weight: 750;
   line-height: 1.35;
+}
+
+.content .portfolio-records .portfolio-entry-title {
+  font-size: 1.0625rem;
+  font-weight: 650;
 }
 
 .content .portfolio-entry p {
