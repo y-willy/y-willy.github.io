@@ -35,33 +35,26 @@
     letter-spacing: 0.01em;
   }
 
-  .portfolio-home .portfolio-profile h1 {
-    margin: 0 0 0.5rem;
-    font-size: 2rem;
-    font-weight: 900;
-  }
-
-  .portfolio-home section h2 {
+  .portfolio-home section:not(.portfolio-skills) h2 {
     margin: 0 0 0.65rem;
     font-size: 1.25rem;
     font-weight: 700;
   }
 
-  .portfolio-home .portfolio-profile p,
-  .portfolio-home section > ul:not(.portfolio-entries) {
+  .portfolio-home section:not(.portfolio-skills) > ul:not(.portfolio-entries) {
     margin: 0;
   }
 
-  .portfolio-home section > ul:not(.portfolio-entries) {
+  .portfolio-home section:not(.portfolio-skills) > ul:not(.portfolio-entries) {
     list-style: none;
     padding-left: 0;
   }
 
-  .portfolio-home section > ul:not(.portfolio-entries) > li + li {
+  .portfolio-home section:not(.portfolio-skills) > ul:not(.portfolio-entries) > li + li {
     margin-top: 0.5rem;
   }
 
-  .portfolio-home .portfolio-section > ul:not(.portfolio-entries) {
+  .portfolio-home .portfolio-section:not(.portfolio-skills) > ul:not(.portfolio-entries) {
     padding: 1rem;
     border: 1px solid var(--sidebar-border-color);
     border-radius: 0.75rem;
