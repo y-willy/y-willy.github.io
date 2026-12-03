@@ -21,10 +21,11 @@
   {
     "id": "financial-security-academy",
     "type": "Activity",
-    "start": "2026-07-22",
+    "start": "2026-07-20",
     "title": "AI 금융보안 아카데미",
     "url": "/assets/financial-security-certificate.pdf",
-    "link_label": "수료증"
+    "link_label": "수료증",
+    "end": "2026-07-22"
   },
   {
     "id": "bok-regression",
@@ -76,10 +77,11 @@
   {
     "id": "bug-hunting-training",
     "type": "Activity",
-    "start": "2025-08-16",
+    "start": "2025-08-04",
     "title": "버그헌팅 실습 훈련 초급과정 12차",
     "url": "/assets/bug-hunting-certificate.pdf",
-    "link_label": "수료증"
+    "link_label": "수료증",
+    "end": "2025-08-16"
   },
   {
     "id": "leisure-data-analysis",
