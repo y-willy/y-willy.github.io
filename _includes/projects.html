@@ -1,35 +1,14 @@
-{% assign entry_heading = 'h3' %}
-{% if page.url == '/projects/' %}
-  {% assign entry_heading = 'h2' %}
-{% endif %}
+{% assign projects = site.data.portfolio_entries | where: 'type', 'Project' | reverse %}
 <ul class="portfolio-entries portfolio-projects" role="list">
-  <li class="portfolio-entry">
-    <div class="portfolio-entry-header">
-      <{{ entry_heading }} class="portfolio-entry-title">대한민국 국민들의 여가활동 데이터 분석</{{ entry_heading }}>
-      <a class="portfolio-entry-link" href="https://github.com/y-willy/dev_project" target="_blank" rel="noopener noreferrer">GitHub</a>
-    </div>
-    <p class="portfolio-entry-date">2023.04 ~ 2023.06</p>
-    <p>KOSIS 데이터로 성별·연령·가구소득별 문화예술 관람 경험과 평일·휴일 희망 활동을 비교한 분석 프로젝트</p>
-    <p class="portfolio-entry-tech"><strong>기술:</strong> Python, Pandas, Matplotlib</p>
-  </li>
-
-  <li class="portfolio-entry">
-    <div class="portfolio-entry-header">
-      <{{ entry_heading }} class="portfolio-entry-title">한국은행 통화정책 경시대회 회귀분석 프로그램</{{ entry_heading }}>
-      <a class="portfolio-entry-link" href="https://github.com/y-willy/BOK_regression" target="_blank" rel="noopener noreferrer">GitHub</a>
-    </div>
-    <p class="portfolio-entry-date">2026.05 ~ 2026.07</p>
-    <p>기준금리 변동과 국내 산업별 성장률의 관계를 시계열 회귀분석으로 비교하고, 산업별 금리 민감도를 시각화한 프로그램</p>
-    <p class="portfolio-entry-tech"><strong>기술:</strong> Python, pandas, NumPy, statsmodels, Matplotlib</p>
-  </li>
-
-  <li class="portfolio-entry">
-    <div class="portfolio-entry-header">
-      <{{ entry_heading }} class="portfolio-entry-title">AI 챌린지 앱 개발 (run_or_walk)</{{ entry_heading }}>
-      <a class="portfolio-entry-link" href="https://github.com/y-willy/run_or_walk" target="_blank" rel="noopener noreferrer">GitHub</a>
-    </div>
-    <p class="portfolio-entry-date">2026.10 ~ 2026.11</p>
-    <p>실시간 대중교통 도착 정보와 도보 시간을 비교해 걷기·서두르기·다음 차량 이용을 화면과 진동으로 안내하는 Android 앱 ‘탑승의 민족’</p>
-    <p class="portfolio-entry-tech"><strong>기술:</strong> Kotlin, Jetpack Compose, TypeScript, Cloudflare Workers</p>
-  </li>
+  {% for entry in projects %}
+    <li id="{{ entry.id }}" class="portfolio-entry">
+      <div class="portfolio-entry-header">
+        <h2 class="portfolio-entry-title">{{ entry.title | escape }}</h2>
+        <a class="portfolio-entry-link" href="{{ entry.url | escape }}" target="_blank" rel="noopener noreferrer">{{ entry.link_label | escape }}</a>
+      </div>
+      <p class="portfolio-entry-date">{% include portfolio-entry-date.html entry=entry %}</p>
+      <p>{{ entry.description | escape }}</p>
+      <p class="portfolio-entry-tech"><strong>기술:</strong> {{ entry.tech | escape }}</p>
+    </li>
+  {% endfor %}
 </ul>

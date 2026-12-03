@@ -1,0 +1,1 @@
+<time datetime="{{ include.entry.start | escape }}">{{ include.entry.start | replace: '-', '.' }}</time>{% if include.entry.end %} ~ <time datetime="{{ include.entry.end | escape }}">{{ include.entry.end | replace: '-', '.' }}</time>{% endif %}{% if include.entry.date_note %} ({{ include.entry.date_note | escape }}){% endif %}

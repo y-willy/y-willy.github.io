@@ -192,3 +192,94 @@
     word-break: normal;
   }
 }
+
+.content .portfolio-timeline {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-family: inherit;
+  line-height: 1.6;
+}
+
+.content .portfolio-timeline :is(th, td) {
+  padding: 0.625rem 0.75rem;
+  border: 0;
+  border-bottom: 1px solid var(--sidebar-border-color);
+  background: transparent;
+  text-align: start;
+  vertical-align: top;
+}
+
+.content .portfolio-timeline th {
+  color: var(--sidebar-active-color);
+  font-size: 0.9375rem;
+  font-weight: 650;
+}
+
+.content .portfolio-timeline tr {
+  background: transparent;
+}
+
+.portfolio-timeline-date,
+.portfolio-timeline-type {
+  width: 1%;
+  color: var(--text-color);
+  font-size: 0.9375rem;
+}
+
+.portfolio-timeline-date {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.portfolio-timeline-date time {
+  white-space: nowrap;
+}
+
+.portfolio-timeline-type {
+  white-space: nowrap;
+}
+
+.portfolio-timeline-title {
+  font-size: 1.0625rem;
+  font-weight: 650;
+  line-height: 1.35;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.portfolio-timeline-project {
+  font-size: 1.2rem;
+  font-weight: 750;
+}
+
+.content .portfolio-timeline-title a {
+  color: var(--sidebar-active-color);
+  border-bottom: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.content .portfolio-timeline-title a:hover {
+  color: var(--portfolio-link);
+}
+
+.content .portfolio-timeline-title a:focus-visible {
+  outline: 2px solid var(--portfolio-link);
+  outline-offset: 3px;
+}
+
+.portfolio-entry[id] {
+  scroll-margin-top: 4rem;
+}
+
+@media (max-width: 575px) {
+  .content .portfolio-timeline :is(th, td) {
+    padding-inline: 0.375rem;
+  }
+
+  .portfolio-timeline-date {
+    white-space: normal;
+  }
+}

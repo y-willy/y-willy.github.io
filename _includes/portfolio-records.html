@@ -1,0 +1,16 @@
+{% assign records = site.data.portfolio_entries | where: 'type', include.type | reverse %}
+<ul class="portfolio-entries portfolio-records" role="list">
+  {% for entry in records %}
+    <li id="{{ entry.id }}" class="portfolio-entry">
+      {% if entry.url %}
+        <div class="portfolio-entry-header">
+          <h2 class="portfolio-entry-title">{{ entry.title | escape }}</h2>
+          <a class="portfolio-entry-link" href="{{ entry.url | relative_url | escape }}" target="_blank" rel="noopener noreferrer">{{ entry.link_label | escape }}</a>
+        </div>
+      {% else %}
+        <h2 class="portfolio-entry-title">{{ entry.title | escape }}</h2>
+      {% endif %}
+      <p class="portfolio-entry-date">{% include portfolio-entry-date.html entry=entry %}</p>
+    </li>
+  {% endfor %}
+</ul>
