@@ -116,6 +116,25 @@
   outline-offset: 3px;
 }
 
+/* Give the portfolio pages the available space beside the navigation. */
+#main-wrapper:has(.portfolio-timeline) > .container {
+  max-width: none;
+  padding-inline: clamp(0.75rem, 1.5vw, 1.75rem) !important;
+}
+
+#main-wrapper > .container > .row > main:has(.portfolio-timeline) {
+  flex: 0 0 100%;
+  width: 100%;
+  max-width: none;
+  padding-inline: 0 !important;
+  text-align: start;
+}
+
+#main-wrapper:has(.portfolio-timeline) #panel-wrapper,
+article:has(.portfolio-timeline) > .dynamic-title {
+  display: none;
+}
+
 .content .portfolio-profile {
   padding-block: clamp(1.75rem, 5vw, 2.5rem);
 }
@@ -124,16 +143,18 @@
   margin: 0 0 1rem;
   color: var(--sidebar-active-color);
   font-family: inherit;
-  font-size: clamp(2.25rem, 5vw, 3rem);
+  font-size: clamp(2.5rem, 5vw, 3.25rem);
   font-weight: 900;
-  line-height: 1.12;
+  letter-spacing: 0.025em;
+  line-height: 1.16;
 }
 
 .content .portfolio-profile p {
   margin: 0;
   color: var(--text-color);
-  font-size: clamp(1.125rem, 2vw, 1.25rem);
-  line-height: 1.75;
+  font-size: clamp(1.1875rem, 2vw, 1.375rem);
+  letter-spacing: 0.018em;
+  line-height: 1.85;
 }
 
 .content .portfolio-profile p strong {
@@ -204,11 +225,12 @@
   table-layout: fixed;
   border-collapse: collapse;
   font-family: inherit;
-  line-height: 1.6;
+  letter-spacing: 0.018em;
+  line-height: 1.75;
 }
 
 .content .portfolio-timeline :is(th, td) {
-  padding: 0.625rem 0.75rem;
+  padding: 0.8125rem 0.75rem;
   border: 0;
   border-bottom: 1px solid var(--sidebar-border-color);
   background: transparent;
@@ -216,9 +238,13 @@
   vertical-align: top;
 }
 
+.content .portfolio-timeline :is(th, td):first-child {
+  padding-inline-start: 0;
+}
+
 .content .portfolio-timeline th {
   color: var(--sidebar-active-color);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 650;
 }
 
@@ -226,45 +252,45 @@
   background: transparent;
 }
 
-.portfolio-timeline-date,
-.portfolio-timeline-type {
+.content .portfolio-timeline .portfolio-timeline-date,
+.content .portfolio-timeline .portfolio-timeline-type {
   color: var(--text-color);
-  font-size: 0.9375rem;
+  font-size: 1rem;
 }
 
 .content .portfolio-timeline th:first-child {
-  width: 11rem;
+  width: 12rem;
 }
 
 .content .portfolio-timeline th:nth-child(2) {
-  width: 5.75rem;
+  width: 6rem;
 }
 
-.portfolio-timeline-date {
+.content .portfolio-timeline .portfolio-timeline-date {
   font-variant-numeric: tabular-nums;
   font-weight: 600;
+  white-space: normal;
+}
+
+.content .portfolio-timeline .portfolio-timeline-date time {
   white-space: nowrap;
 }
 
-.portfolio-timeline-date time {
+.content .portfolio-timeline .portfolio-timeline-type {
   white-space: nowrap;
 }
 
-.portfolio-timeline-type {
-  white-space: nowrap;
-}
-
-.portfolio-timeline-title {
-  font-size: 1.0625rem;
+.content .portfolio-timeline .portfolio-timeline-title {
+  font-size: 1.1875rem;
   font-weight: 650;
-  line-height: 1.35;
+  line-height: 1.65;
   white-space: normal;
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
 
-.portfolio-timeline-project {
-  font-size: 1.2rem;
+.content .portfolio-timeline .portfolio-timeline-project {
+  font-size: 1.3rem;
   font-weight: 750;
 }
 
@@ -288,9 +314,16 @@
   scroll-margin-top: 4rem;
 }
 
+@media (max-width: 849px) {
+  .content .portfolio-home .portfolio-profile {
+    margin-inline: -0.75rem;
+    padding-inline: 0.75rem;
+  }
+}
+
 @media (max-width: 575px) {
   .content .portfolio-timeline :is(th, td) {
-    padding-inline: 0.375rem;
+    padding: 0.6875rem 0.375rem;
   }
 
   .content .portfolio-timeline th:first-child {
@@ -301,7 +334,11 @@
     width: 19%;
   }
 
-  .portfolio-timeline-date {
-    white-space: normal;
+  .content .portfolio-timeline .portfolio-timeline-title {
+    font-size: 1.125rem;
+  }
+
+  .content .portfolio-timeline .portfolio-timeline-project {
+    font-size: 1.25rem;
   }
 }
