@@ -223,6 +223,7 @@ article:has(.portfolio-timeline) > .dynamic-title {
   min-width: 0;
   margin: 0;
   table-layout: fixed;
+  --portfolio-timeline-metadata-size: 1.125rem;
   border-collapse: collapse;
   font-family: inherit;
   letter-spacing: 0.018em;
@@ -230,7 +231,7 @@ article:has(.portfolio-timeline) > .dynamic-title {
 }
 
 .content .portfolio-timeline :is(th, td) {
-  padding: 0.8125rem 0.75rem;
+  padding: 0.8125rem 1rem;
   border: 0;
   border-bottom: 1px solid var(--sidebar-border-color);
   background: transparent;
@@ -244,7 +245,7 @@ article:has(.portfolio-timeline) > .dynamic-title {
 
 .content .portfolio-timeline th {
   color: var(--sidebar-active-color);
-  font-size: 1rem;
+  font-size: var(--portfolio-timeline-metadata-size);
   font-weight: 650;
 }
 
@@ -255,15 +256,15 @@ article:has(.portfolio-timeline) > .dynamic-title {
 .content .portfolio-timeline .portfolio-timeline-date,
 .content .portfolio-timeline .portfolio-timeline-type {
   color: var(--text-color);
-  font-size: 1rem;
+  font-size: var(--portfolio-timeline-metadata-size);
 }
 
 .content .portfolio-timeline th:first-child {
-  width: 12rem;
+  width: clamp(12rem, 23%, 22rem);
 }
 
 .content .portfolio-timeline th:nth-child(2) {
-  width: 7.5rem;
+  width: clamp(7.5rem, 15.5%, 15rem);
 }
 
 .content .portfolio-timeline .portfolio-timeline-date {
@@ -325,16 +326,20 @@ article:has(.portfolio-timeline) > .dynamic-title {
 }
 
 @media (max-width: 575px) {
+  .content .portfolio-timeline {
+    --portfolio-timeline-metadata-size: 1.0625rem;
+  }
+
   .content .portfolio-timeline :is(th, td) {
     padding: 0.6875rem 0.375rem;
   }
 
   .content .portfolio-timeline th:first-child {
-    width: 31%;
+    width: 34%;
   }
 
   .content .portfolio-timeline th:nth-child(2) {
-    width: 19%;
+    width: 21%;
   }
 
   .content .portfolio-timeline .portfolio-timeline-title {
