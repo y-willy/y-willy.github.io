@@ -239,7 +239,7 @@ article:has(.portfolio-timeline) > .dynamic-title {
 }
 
 .content .portfolio-timeline :is(th, td):first-child {
-  padding-inline-start: 0;
+  padding-inline-start: 0.5rem;
 }
 
 .content .portfolio-timeline th {
