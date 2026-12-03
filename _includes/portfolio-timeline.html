@@ -1,34 +1,36 @@
-<table class="portfolio-timeline" aria-label="활동 기록">
-  <thead>
-    <tr>
-      <th scope="col">Date</th>
-      <th scope="col">Type</th>
-      <th scope="col">Title</th>
-    </tr>
-  </thead>
-  <tbody>
-    {% for entry in site.data.portfolio_entries %}
-      {% if entry.url %}
-        {% if entry.url contains '://' %}
-          {% assign entry_url = entry.url %}
-        {% else %}
-          {% assign entry_url = entry.url | relative_url %}
-        {% endif %}
-      {% else %}
-        {% case entry.type %}
-          {% when 'Award' %}{% assign entry_page = '/awards/' %}
-          {% when 'Activity' %}{% assign entry_page = '/activities/' %}
-          {% when 'Project' %}{% assign entry_page = '/projects/' %}
-        {% endcase %}
-        {% assign entry_url = entry_page | relative_url | append: '#' | append: entry.id %}
-      {% endif %}
+<div class="portfolio-timeline-container">
+  <table class="portfolio-timeline" aria-label="활동 기록">
+    <thead>
       <tr>
-        <td class="portfolio-timeline-date">{% include portfolio-entry-date.html entry=entry %}</td>
-        <td class="portfolio-timeline-type">{{ entry.type | escape }}</td>
-        <td class="portfolio-timeline-title{% if entry.type == 'Project' %} portfolio-timeline-project{% endif %}">
-          <a href="{{ entry_url | escape }}"{% if entry.url %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ entry.title | escape }}</a>
-        </td>
+        <th scope="col">Date</th>
+        <th scope="col">Type</th>
+        <th scope="col">Title</th>
       </tr>
-    {% endfor %}
-  </tbody>
-</table>
+    </thead>
+    <tbody>
+      {% for entry in site.data.portfolio_entries %}
+        {% if entry.url %}
+          {% if entry.url contains '://' %}
+            {% assign entry_url = entry.url %}
+          {% else %}
+            {% assign entry_url = entry.url | relative_url %}
+          {% endif %}
+        {% else %}
+          {% case entry.type %}
+            {% when 'Award' %}{% assign entry_page = '/awards/' %}
+            {% when 'Activity' %}{% assign entry_page = '/activities/' %}
+            {% when 'Project' %}{% assign entry_page = '/projects/' %}
+          {% endcase %}
+          {% assign entry_url = entry_page | relative_url | append: '#' | append: entry.id %}
+        {% endif %}
+        <tr>
+          <td class="portfolio-timeline-date">{% include portfolio-entry-date.html entry=entry %}</td>
+          <td class="portfolio-timeline-type">{{ entry.type | escape }}</td>
+          <td class="portfolio-timeline-title{% if entry.type == 'Project' %} portfolio-timeline-project{% endif %}">
+            <a href="{{ entry_url | escape }}"{% if entry.url %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ entry.title | escape }}</a>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
