@@ -1,3 +1,6 @@
+{% assign entries = site.data.portfolio_entries %}
+{% assign merged_awards = entries | map: 'timeline_award' | compact %}
+
 <div class="portfolio-timeline-container">
   <table class="portfolio-timeline" aria-label="활동 기록">
     <thead>
@@ -8,7 +11,11 @@
       </tr>
     </thead>
     <tbody>
-      {% for entry in site.data.portfolio_entries %}
+      {% for entry in entries %}
+        {% if merged_awards contains entry.id %}
+          {% continue %}
+        {% endif %}
+        {% assign related_award = entries | where: 'id', entry.timeline_award | first %}
         {% if entry.url %}
           {% if entry.url contains '://' %}
             {% assign entry_url = entry.url %}
@@ -25,9 +32,14 @@
         {% endif %}
         <tr>
           <td class="portfolio-timeline-date">{% include portfolio-entry-date.html entry=entry %}</td>
-          <td class="portfolio-timeline-type">{{ entry.type | escape }}</td>
+          <td class="portfolio-timeline-type{% if related_award %} portfolio-timeline-type-merged{% endif %}">
+            {{ entry.type | escape }}{% if related_award %} · {{ related_award.type | escape }}{% endif %}
+          </td>
           <td class="portfolio-timeline-title{% if entry.type == 'Project' %} portfolio-timeline-project{% endif %}">
-            <a href="{{ entry_url | escape }}"{% if entry.url %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ entry.title | escape }}</a>
+            <a href="{{ entry_url | escape }}"{% if entry.url %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ entry.timeline_title | default: entry.title | escape }}</a>
+            {% if related_award.url %}
+              · <a href="{{ related_award.url | relative_url | escape }}" target="_blank" rel="noopener noreferrer">{{ entry.timeline_award_title | default: related_award.title | escape }}</a>
+            {% endif %}
           </td>
         </tr>
       {% endfor %}

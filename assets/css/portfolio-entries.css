@@ -263,7 +263,7 @@ article:has(.portfolio-timeline) > .dynamic-title {
 }
 
 .content .portfolio-timeline th:nth-child(2) {
-  width: 6rem;
+  width: 7.5rem;
 }
 
 .content .portfolio-timeline .portfolio-timeline-date {
@@ -280,8 +280,12 @@ article:has(.portfolio-timeline) > .dynamic-title {
   white-space: nowrap;
 }
 
+.content .portfolio-timeline .portfolio-timeline-type-merged {
+  white-space: normal;
+}
+
 .content .portfolio-timeline .portfolio-timeline-title {
-  font-size: 1.1875rem;
+  font-size: 1.3rem;
   font-weight: 650;
   line-height: 1.65;
   white-space: normal;
@@ -290,7 +294,6 @@ article:has(.portfolio-timeline) > .dynamic-title {
 }
 
 .content .portfolio-timeline .portfolio-timeline-project {
-  font-size: 1.3rem;
   font-weight: 750;
 }
 
@@ -335,10 +338,6 @@ article:has(.portfolio-timeline) > .dynamic-title {
   }
 
   .content .portfolio-timeline .portfolio-timeline-title {
-    font-size: 1.125rem;
-  }
-
-  .content .portfolio-timeline .portfolio-timeline-project {
     font-size: 1.25rem;
   }
 }

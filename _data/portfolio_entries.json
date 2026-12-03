@@ -25,7 +25,9 @@
     "title": "AI 금융보안 아카데미",
     "url": "/assets/financial-security-certificate.pdf",
     "link_label": "수료증",
-    "end": "2026-07-22"
+    "end": "2026-07-22",
+    "timeline_award": "financial-security-challenge",
+    "timeline_award_title": "AI 레드햇 챌린지 팀 최우수상"
   },
   {
     "id": "bok-regression",
@@ -51,7 +53,9 @@
     "title": "한국은행 통화정책 경시대회 지역예선",
     "url": "/assets/bok-2026-regional-preliminary.png",
     "link_label": "진출 안내",
-    "date_note": "진출 발표"
+    "date_note": "진출 발표",
+    "timeline_award": "bok-preliminary-award",
+    "timeline_title": "한국은행 통화정책 경시대회 지역예선 진출"
   },
   {
     "id": "ax-cybersecurity-lecture",
